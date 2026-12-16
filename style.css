@@ -1,0 +1,732 @@
+/* ============================================
+   COLORS AND PAGE BASICS
+   ============================================ */
+
+:root {
+  --bg: #0a0508;
+  --wine: #2a0716;
+  --pink: #ff2d8a;
+  --soft: #ffb3d1;
+  --card: #ffd6e6;
+  --ink: #5a1736;
+  --text: #fff;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+html {
+  min-height: 100%;
+  background: #0a0508;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: radial-gradient(120% 70% at 50% 110%,#4a0a2a,var(--bg) 60%);
+  color: var(--text);
+  font-family: 'Quicksand',system-ui,sans-serif;
+  color-scheme: dark;
+  overflow-x: hidden;
+  background-attachment: fixed;
+}
+
+.script {
+  font-family: 'Dancing Script',cursive;
+  font-weight: 600;
+}
+
+/* ============================================
+   SCREENS
+   ============================================ */
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 18px;
+}
+
+.screen.on {
+  display: flex;
+  animation: in .6s ease;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+h1 {
+  font-size: clamp(2.4rem,9vw,3.4rem);
+  margin: 0;
+  color: var(--soft);
+}
+
+h2 {
+  font-size: clamp(2rem,7vw,2.6rem);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ============================================
+   CIRCLE AROUND THE STICKERS
+   ============================================ */
+
+.orb {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #3a0a22;
+  border: 2px solid #8a2a5a;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  box-shadow: 0 0 40px #ff2d8a55;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 34px;
+  font: 600 1.1rem 'Quicksand',sans-serif;
+  color: #fff;
+  background: linear-gradient(90deg,#ff4fa3,#ff1f7a);
+  cursor: pointer;
+  box-shadow: 0 8px 28px #ff2d8a55;
+  transition: transform .15s;
+}
+
+.btn:active {
+  transform: scale(.96);
+}
+
+.btn:focus-visible, .line:focus-visible, .env:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ============================================
+   LOADING BAR SCREEN
+   ============================================ */
+
+.box {
+  width: min(420px,100%);
+  border: 2px solid #7a1f4d;
+  border-radius: 28px;
+  padding: 32px 24px;
+  background: #14060d;
+}
+
+.pct {
+  font-size: 3rem;
+  font-weight: 600;
+  color: #ff6fb0;
+  margin: 8px 0;
+}
+
+.bar {
+  position: relative;
+  height: 18px;
+  border-radius: 99px;
+  background: #3a1228;
+  overflow: hidden;
+}
+
+.bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+}
+
+.bar .base {
+  background: #ff9ccb;
+  z-index: 1;
+}
+
+.bar .over {
+  background: linear-gradient(90deg,#ff4fa3,#ff1f7a);
+  z-index: 2;
+  left: 0;
+  border-radius: 0 99px 99px 0;
+}
+
+.warn {
+  margin-top: 18px;
+  color: #ff6fb0;
+  font-weight: 600;
+  min-height: 1.6em;
+}
+
+/* ============================================
+   TAP-TO-REVEAL HEARTS
+   ============================================ */
+
+.lines {
+  width: min(440px,100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.line {
+  border: 0;
+  border-radius: 18px;
+  padding: 18px;
+  font: inherit;
+  font-size: 1rem;
+  color: #fff;
+  background: #4a1630;
+  cursor: pointer;
+  min-height: 58px;
+  transition: background .3s;
+}
+
+.line.open {
+  background: #1c1318;
+  cursor: default;
+}
+
+/* ============================================
+   ENVELOPE
+   ============================================ */
+
+.env {
+  width: min(340px,100%);
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(#ff9ccb,#ffd6e6 30%);
+  padding: 0;
+  cursor: pointer;
+  color: #c2307a;
+  font: inherit;
+  overflow: hidden;
+}
+
+.env .top {
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 20px;
+  background: #ff9ccb;
+}
+
+.env .mid {
+  padding: 56px 0 24px;
+}
+
+.env small {
+  display: block;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+.ev {
+  position: relative;
+  width: 130px;
+  height: 84px;
+  margin: 0 auto 12px;
+  background: #ff7fb8;
+  border-radius: 8px;
+}
+
+.ev .pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: #ff5fa5;
+  clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  z-index: 3;
+}
+
+.ev .flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  background: #e63c8c;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: top;
+  transition: transform .7s ease;
+  z-index: 4;
+}
+
+.ev .pop {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  font-size: 38px;
+  line-height: 1;
+  z-index: 2;
+  opacity: 0;
+  transform: translate(-50%,0) scale(.3);
+}
+
+.env.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.env.open .pop {
+  animation: popup .9s .7s ease-out forwards;
+}
+
+.env.open small {
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+@keyframes popup {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,0) scale(.3);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%,-78px) scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%,-68px) scale(1);
+  }
+}
+
+/* ============================================
+   LETTER
+   ============================================ */
+
+.note {
+  width: min(420px,100%);
+  background: linear-gradient(160deg,#ffe3ee,#ffc2da);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.note p {
+  align-self: stretch;
+}
+
+.note .btn {
+  margin-top: 8px;
+}
+
+.note.enter {
+  animation: unfold .8s cubic-bezier(.2,.9,.3,1.15) both;
+  transform-origin: 50% 0;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-80deg) scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.note.leave {
+  animation: fold .55s ease-in forwards;
+  transform-origin: 50% 50%;
+}
+
+@keyframes fold {
+  30% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(.2);
+  }
+}
+
+.btn.pop {
+  animation: btnpop .4s ease;
+}
+
+@keyframes btnpop {
+  40% {
+    transform: scale(1.14);
+  }
+}
+
+.big {
+  font-size: 56px;
+}
+
+.env .mid {
+  padding: 24px 0 22px;
+}
+
+.env .top {
+  font-size: 24px;
+}
+
+.env .top .hrt {
+  filter: saturate(1.7) brightness(.82) drop-shadow(0 0 3px #ff1f8a88);
+}
+
+.seal {
+  display: block;
+  margin: 0 auto 10px;
+  animation: sway 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px #ff2d8a66);
+}
+
+.env.closing {
+  animation: envin .6s ease;
+}
+
+.env.closing .seal {
+  animation: sealin .7s cubic-bezier(.2,1.3,.4,1) backwards,sway 3s .7s ease-in-out infinite;
+}
+
+.note.enter .flw {
+  animation: bloom .9s ease backwards,beat 1.6s .9s ease-in-out infinite;
+}
+
+@keyframes sway {
+  50% {
+    transform: rotate(8deg) scale(1.05);
+  }
+}
+
+@keyframes envin {
+  from {
+    opacity: 0;
+    transform: scale(.85);
+  }
+}
+
+@keyframes sealin {
+  from {
+    transform: scale(.3) rotate(-120deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bloom {
+  from {
+    transform: scale(.3);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+
+.bear {
+  transform-origin: 50px 90px;
+  animation: dance 1.4s ease-in-out infinite;
+}
+
+.fh {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: floatup 2.4s ease-in infinite;
+}
+
+.fh2 {
+  animation-delay: 1.1s;
+}
+
+.fh3 {
+  animation-delay: .6s;
+}
+
+@keyframes dance {
+  0%, 100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-3px);
+  }
+}
+
+@keyframes floatup {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.1);
+  }
+}
+
+.env.open {
+  animation: lift .9s ease;
+}
+
+.env.open .seal {
+  animation: sealpop .9s ease forwards;
+}
+
+@keyframes lift {
+  40% {
+    transform: translateY(-8px) scale(1.04);
+  }
+}
+
+@keyframes sealpop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.3) rotate(-6deg);
+  }
+  100% {
+    transform: scale(0) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.line.popping {
+  animation: glow .5s ease;
+}
+
+.line.popping .hrt {
+  animation: hpop .5s ease forwards;
+}
+
+.line.open {
+  animation: reveal .5s ease;
+}
+
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 28px #ff2d8aaa;
+    background: #7a1f4d;
+  }
+}
+
+@keyframes hpop {
+  50% {
+    transform: scale(2.4) rotate(12deg);
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.face {
+  display: inline-block;
+  animation: wiggle 2.6s 1.4s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 40%, 100% {
+    transform: rotate(0);
+  }
+  10% {
+    transform: rotate(-12deg);
+  }
+  20% {
+    transform: rotate(10deg);
+  }
+  30% {
+    transform: rotate(-6deg);
+  }
+}
+
+#s1 .orb {
+  animation: orbin .9s cubic-bezier(.2,1.3,.4,1) backwards,float 3s 1s ease-in-out infinite;
+}
+
+.ch {
+  display: inline-block;
+  animation: chin .5s ease backwards;
+}
+
+#s1 #sub {
+  animation: fup .6s 1.8s ease backwards;
+}
+
+#s1 .btn {
+  animation: btnin .6s 2.2s cubic-bezier(.2,1.4,.4,1) backwards;
+}
+
+@keyframes orbin {
+  from {
+    opacity: 0;
+    transform: scale(.2) rotate(-30deg);
+  }
+}
+
+@keyframes chin {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(.6);
+  }
+}
+
+@keyframes fup {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes btnin {
+  from {
+    opacity: 0;
+    transform: scale(.5);
+  }
+}
+
+.count {
+  font-size: 1.05rem;
+  color: var(--soft);
+}
+
+/* ============================================
+   HEART SHAPE AND HEARTBEAT
+   ============================================ */
+
+.hrt {
+  display: inline-block;
+  width: 1em;
+  height: .9em;
+  vertical-align: -.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff86cc'/%3E%3Cstop offset='1' stop-color='%23ff5db8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28S2 19.5 2 9.8C2 5.3 5.4 2 9.6 2c2.8 0 5 1.5 6.4 3.8C17.4 3.5 19.6 2 22.4 2 26.6 2 30 5.3 30 9.8 30 19.5 16 28 16 28z'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter: drop-shadow(0 0 6px #ff4fa388);
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.16);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   FLOATING HEARTS
+   ============================================ */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * {
+    animation: none!important;
+  }
+}
+
+/* ============================================
+   STICKERS (GIFs)
+   ============================================ */
+
+.sticker {
+  display: block;
+  width: min(240px,62vw);
+  height: auto;
+  filter: drop-shadow(0 6px 18px #ff2d8a44);
+}
+
+.sticker.big2 {
+  width: min(290px,76vw);
+}
+
+#s1 .sticker {
+  animation: orbin .9s cubic-bezier(.2,1.3,.4,1) backwards;
+}
+
+.orb.ring {
+  width: 200px;
+  height: 200px;
+}
+
+.orb.ring .sticker {
+  width: 150px;
+  filter: none;
+}
+
+.orb.ring .sticker.big2 {
+  width: 172px;
+}
